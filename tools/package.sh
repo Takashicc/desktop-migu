@@ -43,7 +43,7 @@ cat > "$contents/Info.plist" <<PLIST
 <key>CFBundleShortVersionString</key><string>$MIGU_VERSION</string>
 <key>CFBundleVersion</key><string>$MIGU_VERSION</string>
 <key>CFBundleIconFile</key><string>$icon</string>
-<key>NSHumanReadableCopyright</key><string>デザイン：Yomene (Instagram @yomene_39, X @vocaloid_x39)</string>
+<key>NSHumanReadableCopyright</key><string>작가 요메네 (Instagram @yomene_39, X @vocaloid_x39)</string>
 <key>LSUIElement</key><true/>
 <key>NSHighResolutionCapable</key><true/>
 </dict></plist>
