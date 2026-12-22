@@ -8,6 +8,7 @@ pub const APP_ID: &str = "net.mercen.migu";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Language {
+    Korean,
     English,
     Japanese,
     Chinese,
@@ -23,7 +24,7 @@ pub struct Strings {
 
 impl Language {
     #[cfg(test)]
-    pub const ALL: [Self; 3] = [Self::English, Self::Japanese, Self::Chinese];
+    pub const ALL: [Self; 4] = [Self::Korean, Self::English, Self::Japanese, Self::Chinese];
 
     pub fn system() -> Self {
         Self::from_locale(&sys_locale::get_locale().unwrap_or_default())
@@ -32,7 +33,8 @@ impl Language {
     fn from_locale(locale: &str) -> Self {
         let language = locale.split(['-', '_', '.']).next().unwrap_or_default();
         match language.to_ascii_lowercase().as_str() {
-            "ko" | "ja" => Self::Japanese,
+            "ko" => Self::Korean,
+            "ja" => Self::Japanese,
             "zh" => Self::Chinese,
             _ => Self::English,
         }
@@ -40,6 +42,21 @@ impl Language {
 
     pub fn strings(self) -> &'static Strings {
         match self {
+            Self::Korean => &Strings {
+                steps: [
+                    ("불러보기", "마우스를 좌우로 빠르게 흔들어 보세요."),
+                    ("매달리기", "밐빵이가 폴짝 뛰어 매달려요."),
+                    ("그네 태우기", "매달린 밐빵이를 좌우로 살살 흔들어 주세요."),
+                    (
+                        "쓰다듬기",
+                        "머리에 마우스를 올리고 좌우로 살살 쓰다듬어 주세요.",
+                    ),
+                    ("들어 올리기", "밐빵이를 들어주세요."),
+                ],
+                sound: "효과음",
+                website: "공식 홈페이지",
+                quit: "밐빵이 종료",
+            },
             Self::English => &Strings {
                 steps: [
                     ("Call Migu", "Shake your mouse quickly from side to side."),
@@ -96,8 +113,8 @@ mod tests {
     #[test]
     fn the_system_locale_selects_her_local_name() {
         for (locale, language, name) in [
-            ("ko-KR", Language::Japanese, "ふわ"),
-            ("ko_KR.UTF-8", Language::Japanese, "ふわ"),
+            ("ko-KR", Language::Korean, "밐빵이"),
+            ("ko_KR.UTF-8", Language::Korean, "밐빵이"),
             ("ja", Language::Japanese, "ふわ"),
             ("zh-Hans-CN", Language::Chinese, "Fufu"),
             ("zh-TW", Language::Chinese, "Fufu"),

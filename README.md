@@ -82,7 +82,7 @@ npm --prefix web ci
 npm --prefix web run dev
 ```
 
-[ローカルサイト](http://localhost:4321/)で動作を確認できます。日本語・英語・中国語の表示文言は [web/words.json](web/words.json) で編集できます。アプリとサイトは韓国語の環境でも日本語で表示されます。従来の `/ko/` と `?lang=ko` も日本語で開けます。
+[ローカルサイト](http://localhost:4321/)で動作を確認できます。韓国語・英語・日本語・中国語の表示文言は [web/words.json](web/words.json) で編集できます。
 
 `tools/web.sh` を実行すると、配布用ファイルが `dist/site/` に生成されます。サイトでは Google タグ マネージャーを使用しています。
 

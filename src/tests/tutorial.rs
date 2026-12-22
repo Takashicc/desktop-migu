@@ -361,7 +361,7 @@ fn tutorial_stills() -> Result<()> {
         p.call();
         p.wait(1.8);
         save("3-swing", &mut p)?;
-        if language != Language::Japanese {
+        if language != Language::Korean {
             continue;
         }
         p.swing();

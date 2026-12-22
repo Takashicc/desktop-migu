@@ -14,8 +14,8 @@ pub enum Weight {
     Bold,
 }
 
-// One plump, round hand writes every language. Characters that Japanese
-// and Chinese share still take the form each reader expects.
+// One plump, round hand writes every language. Characters that Korean,
+// Japanese and Chinese share still take the form each reader expects.
 fn font(language: Language, weight: Weight) -> FontRef<'static> {
     macro_rules! cuts {
         ($region:literal) => {
@@ -31,7 +31,7 @@ fn font(language: Language, weight: Weight) -> FontRef<'static> {
         };
     }
     let data = match language {
-        Language::English => cuts!("KR"),
+        Language::Korean | Language::English => cuts!("KR"),
         Language::Japanese => cuts!("JP"),
         Language::Chinese => cuts!("SC"),
     };
