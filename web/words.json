@@ -1,60 +1,4 @@
 {
-  "ko": {
-    "ogLocale": "ko_KR",
-    "about": "Desktop Migu는 하츠네 미쿠를 닮은 무료 3D 데스크톱 펫이에요. 밐빵이를 브라우저에서 쓰다듬어 보고 Mac, Windows, Linux로 데려가세요.",
-    "sign": "데려가 주세요",
-    "signLabel": "상자에 ‘데려가 주세요’라고 적혀 있어요",
-    "her": "상자 안에 앉아 있는 밐빵이. 마우스나 손가락으로 쓰다듬을 수 있어요.",
-    "wake": "밐빵이 깨우기",
-    "asleep": "이 브라우저에서는 움직이지 못해요. 앱에서는 잘 놀아요",
-    "platform": "플랫폼",
-    "macNeeds": "Apple Silicon, M1 이후",
-    "windowsNeeds": "64비트 Windows 10, 11",
-    "linuxNeeds": "x86-64 프로세서용",
-    "best": "추천",
-    "download": "다운로드",
-    "desktop": "데스크톱에서 열어 주세요",
-    "desktopWhy": "Mac, Windows, Linux용 앱이에요",
-    "other": "Mac, Windows, Linux에서 쓸 수 있어요.",
-    "linuxUnsupported": "Linux 다운로드는 64비트 x86 컴퓨터용이에요.",
-    "intel": "Intel Mac에서는 쓸 수 없어요. Apple Silicon Mac이 필요해요.",
-    "how": "처음 여는 방법",
-    "design": "디자인",
-    "designer": "요메네",
-    "modeling": "모델링",
-    "modeler": "BlueCu",
-    "fan": "비공식 팬 앱이에요.",
-    "why": "개인 개발자인 제게는 코드 서명 인증서 비용이 부담돼서 밐빵이를 인증서 없이 배포하고 있어요. 처음 열 때만 직접 실행을 허용해 주세요.",
-    "close": "닫기",
-    "play": "재생",
-    "pause": "멈추기",
-    "film": "여는 방법을 보여 주는 애니메이션",
-    "macSteps": [
-      "ZIP 파일을 더블클릭해서 풀고, 나온 <b>Desktop Migu</b>를 더블클릭해요.",
-      "열 수 없다는 창이 뜨면 아래쪽 <b>완료</b>를 눌러요. 휴지통으로 옮기지는 마세요.",
-      "<b>시스템 설정</b>을 열고, 왼쪽 목록을 내려 <b>개인정보 보호 및 보안</b>을 골라요.",
-      "맨 아래로 내려가서 <b>그래도 열기</b>를 눌러요.",
-      "한 번 더 <b>그래도 열기</b>를 누르고 암호나 Touch ID로 확인하면 열려요."
-    ],
-    "windowsSteps": [
-      "ZIP 파일을 오른쪽 클릭해서 <b>압축 풀기</b>를 고르고, 다음 창에서도 <b>압축 풀기</b>를 눌러요.",
-      "풀린 폴더에서 <b>Desktop Migu</b>를 더블클릭해요.",
-      "파란 창이 뜨면 <b>추가 정보</b>를 눌러요.",
-      "아래에 나타난 <b>실행</b>을 누르면 열려요."
-    ],
-    "linuxSteps": [
-      "<b>Desktop-Migu-Linux-x64.tar.gz</b> 파일의 압축을 풀어요.",
-      "압축을 푼 <b>Desktop-Migu-Linux-x64</b> 폴더에서 터미널을 열고 <code>./install.sh</code>를 실행해요.",
-      "앱 목록에서 <b>Desktop Migu</b>를 열거나 터미널에서 <code>~/.local/bin/migu</code>를 실행해요."
-    ],
-    "call": "불러보기",
-    "shake": "마우스를 좌우로 빠르게 흔들어 보세요.",
-    "title": "Desktop Migu 밐빵이 | Mac, Windows, Linux용 하츠네 미쿠 데스크톱 펫",
-    "intro": "밐빵이 소개",
-    "playTips": "커서를 좌우로 두세 번 흔들면 밐빵이가 달려와 매달려요. 천천히 그네를 태워 주거나, 창 위에서 손을 놓아 앉혀 보세요.",
-    "platforms": "어떤 컴퓨터에서 쓸 수 있나요?",
-    "languages": "언어"
-  },
   "en": {
     "ogLocale": "en_US",
     "about": "Desktop Migu is a free 3D desktop pet inspired by Hatsune Miku. Pet Migu in your browser, then download the app for Mac, Windows, or Linux.",
@@ -113,7 +57,7 @@
   },
   "ja": {
     "ogLocale": "ja_JP",
-    "about": "Desktop Migu は初音ミクをモチーフにした無料の3Dデスクトップペットです。ブラウザでふわをなでて、Mac、Windows、Linuxにお迎えできます。",
+    "about": "Desktop Migu は初音ミクをモチーフにした無料の3Dデスクトップペットです。ブラウザでふわをなでてみましょう。Mac、Windows、Linuxのデスクトップにもお迎えできます。",
     "sign": "拾ってください",
     "signLabel": "箱に「拾ってください」と書いてあります",
     "her": "箱の中に座っているふわ。マウスや指でなでられます。",
@@ -142,8 +86,8 @@
     "pause": "一時停止",
     "film": "アプリの開き方を見せるアニメーション",
     "macSteps": [
-      "ZIPファイルをダブルクリックして展開し、出てきた<b>Desktop Migu</b>をダブルクリックします。",
-      "開けなかったという画面が出たら下の<b>完了</b>を押します。ゴミ箱には入れないでください。",
+      "ZIPファイルをダブルクリックして展開し、展開された<b>Desktop Migu</b>をダブルクリックします。",
+      "アプリを開けないというメッセージが表示されたら、画面下の<b>完了</b>を押します。ゴミ箱には入れないでください。",
       "<b>システム設定</b>を開き、左のリストを下にスクロールして<b>プライバシーとセキュリティ</b>を選びます。",
       "いちばん下までスクロールして<b>このまま開く</b>を押します。",
       "もう一度<b>このまま開く</b>を押し、パスワードかTouch IDで確認すると開きます。"
@@ -152,7 +96,7 @@
       "ZIPファイルを右クリックして<b>すべて展開</b>を選び、次の画面で<b>展開</b>を押します。",
       "展開したフォルダーの<b>Desktop Migu</b>をダブルクリックします。",
       "青い画面が出たら<b>詳細情報</b>を押します。",
-      "下に出てくる<b>実行</b>を押すと開きます。"
+      "画面下に表示される<b>実行</b>を押すと開きます。"
     ],
     "linuxSteps": [
       "<b>Desktop-Migu-Linux-x64.tar.gz</b> を展開します。",

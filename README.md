@@ -1,37 +1,37 @@
 # Desktop Migu
 
-<img align="right" src="web/public/images/still.png" alt="앉아 있는 밐빵이" width="160">
+<img align="right" src="web/public/images/still.png" alt="座っているふわ" width="160">
 
-커서에 매달려 그네를 타고 창 위에 걸터앉는 3D 데스크톱 펫, **밐빵이**입니다.
-Rust와 wgpu로 만든 하츠네 미쿠 비공식 팬 프로젝트입니다.
+**ふわ**は、カーソルにぶら下がってブランコのように揺れたり、ウィンドウの上に腰かけたりする3Dデスクトップペットです。
+初音ミクをモチーフに、Rust と wgpu で作った非公式ファンプロジェクトです。
 
-커서를 좌우로 두세 번 흔들어 보세요. 밐빵이가 달려와 두 손으로 커서를 잡으면 천천히 그네를 태워 주세요. 너무 세게 흔들어서 토라졌다면 머리를 살살 쓰다듬어 주세요.
+カーソルを左右に2、3回振ってみてください。ふわが走ってきて両手でカーソルにつかまったら、ゆっくり揺らしてあげましょう。勢いよく揺らしすぎてすねてしまったら、頭をそっとなでてあげてください。
 
-## 실행하기
+## はじめ方
 
-[Mac용 ZIP](https://github.com/mercen-lee/desktop-migu/releases/latest/download/Desktop-Migu-macOS-arm64.zip) 또는 [Windows용 ZIP](https://github.com/mercen-lee/desktop-migu/releases/latest/download/Desktop-Migu-Windows-x64.zip)을 받아 압축을 풀고 `Desktop Migu.app` 또는 `Desktop Migu.exe`를 여세요.
+[Mac用のZIP](https://github.com/mercen-lee/desktop-migu/releases/latest/download/Desktop-Migu-macOS-arm64.zip) または [Windows用のZIP](https://github.com/mercen-lee/desktop-migu/releases/latest/download/Desktop-Migu-Windows-x64.zip) をダウンロードして展開し、`Desktop Migu.app` または `Desktop Migu.exe` を開きます。
 
-Linux x64에서는 [tar.gz 파일](https://github.com/mercen-lee/desktop-migu/releases/latest/download/Desktop-Migu-Linux-x64.tar.gz)의 압축을 풀고 폴더 안에서 `./migu`를 실행하세요. [Linux 설치 안내](#linuxfedora에서-실행하기)에서 필요한 라이브러리와 데스크톱별 지원 범위를 확인할 수 있습니다.
+Linux x64 では [tar.gz ファイル](https://github.com/mercen-lee/desktop-migu/releases/latest/download/Desktop-Migu-Linux-x64.tar.gz)を展開し、フォルダー内で `./migu` を実行します。必要なライブラリやデスクトップ環境ごとの対応状況は、[Linux のインストール手順](#fedora-での実行)をご覧ください。
 
-처음에는 튜토리얼 창이 열립니다. 마지막에 밐빵이를 들어 올리면 바탕화면으로 데려올 수 있어요.
+初回はチュートリアルが始まります。最後にふわを持ち上げると、デスクトップに連れていけます。
 
-### 소스에서 빌드하기
+### ソースからビルドする
 
-[Rust와 Cargo](https://rustup.rs/)를 설치한 뒤 프로젝트 루트에서 실행하세요. 모델과 음성 154개가 실행 파일에 포함됩니다.
+[Rust と Cargo](https://rustup.rs/) をインストールし、リポジトリのルートで次のコマンドを実行します。実行ファイルには3Dモデルと154種類の音声が組み込まれます。
 
 ```sh
 cargo run --release --locked
 ```
 
-| 환경 | 실행 조건 |
+| 環境 | 動作条件 |
 | --- | --- |
-| macOS | 배포 스크립트는 현재 Mac의 아키텍처로 빌드합니다. 웹사이트에서 제공하는 빌드는 Apple Silicon용입니다. |
-| Windows | 데스크톱 모드에는 DirectX 12가 필요합니다. |
-| Linux | ALSA와 Wayland/X11 개발 라이브러리가 필요합니다. 아래 Fedora 설치 안내를 참고하세요. |
+| macOS | 配布用スクリプトはビルドに使う Mac のアーキテクチャに合わせて動作します。サイトで配布するアプリは Apple シリコン向けです。 |
+| Windows | デスクトップモードには DirectX 12 が必要です。 |
+| Linux | ALSA と Wayland/X11 の開発用ライブラリが必要です。以下の Fedora 向け手順を参照してください。 |
 
-### Linux(Fedora)에서 실행하기
+### Fedora での実行
 
-Fedora에서는 Rust 1.90 이상(예: [rustup](https://rustup.rs/))과 다음 패키지를 먼저 설치하세요.
+Fedora では、[rustup](https://rustup.rs/) などで Rust 1.90 以降を用意し、次のパッケージをインストールします。
 
 ```sh
 sudo dnf install gcc pkgconf-pkg-config alsa-lib-devel wayland-devel \
@@ -39,41 +39,41 @@ sudo dnf install gcc pkgconf-pkg-config alsa-lib-devel wayland-devel \
 sudo dnf install mesa-vulkan-drivers vulkan-loader pipewire-alsa
 ```
 
-그다음 저장소 루트에서 빌드하고 현재 사용자 계정에 설치합니다.
+リポジトリのルートでビルドし、現在のユーザー用にインストールします。
 
 ```sh
 cargo build --release --locked
 tools/install-linux.sh --skip-build
 ```
 
-릴리스 압축 파일로 설치할 때는 실행 라이브러리를 먼저 설치하세요.
+配布アーカイブからインストールする場合は、先に実行時に必要なライブラリを用意します。
 
 ```sh
 sudo dnf install libwayland-client libwayland-cursor libwayland-egl \
   libxkbcommon libX11 alsa-lib mesa-vulkan-drivers vulkan-loader pipewire-alsa
 ```
 
-`tools/install-linux.sh`는 실행 파일을 `~/.local/bin/migu`에, `.desktop` 파일과 아이콘을 `~/.local/share`에 설치합니다. 로그인할 때 자동으로 실행하려면 `--autostart`를 붙이세요. niri를 단독으로 실행한다면 `~/.config/niri/config.kdl`에 `spawn-at-startup "migu"`를, Hyprland에서는 `hyprland.conf`에 `exec-once = migu`를 추가해도 됩니다. 릴리스용 압축 파일은 `tools/package-linux.sh`로 만들 수 있으며, 압축을 푼 뒤 `./install.sh`를 실행해도 됩니다.
+`tools/install-linux.sh` は実行ファイルを `~/.local/bin/migu` に、`.desktop` ファイルとアイコンを `~/.local/share` 以下に配置します。ログイン時に自動起動するには `--autostart` を付けます。niri を単独で使う場合は `~/.config/niri/config.kdl` に `spawn-at-startup "migu"` を、Hyprland では `hyprland.conf` に `exec-once = migu` を追加する方法もあります。配布アーカイブは `tools/package-linux.sh` で作成できます。展開後に `./install.sh` を実行してもインストールできます。
 
-Linux 데스크톱 모드는 컴포지터마다 지원 범위가 다릅니다.
+Linux のデスクトップモードで使える機能は、コンポジターによって異なります。
 
-| 세션 | 데스크톱 모드 |
+| セッション | デスクトップモード |
 | --- | --- |
-| niri | wlr-layer-shell 오버레이로 동작합니다. 창 위치와 여닫힘은 niri IPC로 읽습니다. niri는 전역 커서 위치를 제공하지 않으므로, 밐빵이 위에 있을 때만 커서를 따라가며 커서 흔들기로 부르기는 밐빵이 위에서 동작합니다. |
-| Hyprland | wlr-layer-shell 오버레이와 Hyprland IPC로 창 위치, 전역 커서 위치, 전체 화면을 읽습니다. 데스크톱 모드 전체 기능이 동작합니다. |
-| KDE Plasma 6 (Wayland) | 창 위치와 전역 커서를 KWin 스크립트로 읽습니다. 스크립트는 밐빵이가 켜져 있는 동안에만 동작합니다. 패널 위에 서며, 데스크톱 모드 전체 기능이 동작합니다. |
-| X11 | 컴포지터와 EWMH 창 관리자가 있는 X11에서 동작합니다. |
-| 기타 Wayland | wlr-layer-shell을 지원하면 패널이 예약한 공간을 제외한 바탕화면에서 동작합니다. 창 위치와 전역 커서는 읽지 못해 바닥에서만 놉니다. wlr-layer-shell이 없으면 창 모드로 열립니다. |
+| niri | wlr-layer-shell のオーバーレイで動作し、ウィンドウの位置と開閉を niri IPC で取得します。画面全体のカーソル位置は取得できないため、ふわがカーソルを追いかけたり、振ると反応したりするのは、カーソルがふわに重なっている間だけです。 |
+| Hyprland | wlr-layer-shell のオーバーレイと Hyprland IPC を使い、ウィンドウの位置、画面全体のカーソル位置、全画面表示の状態を取得します。すべての機能が使えます。 |
+| KDE Plasma 6（Wayland） | ふわの起動中だけ KWin スクリプトを使い、ウィンドウの位置と画面全体のカーソル位置を取得します。ふわはパネルの上に立ちます。すべての機能が使えます。 |
+| X11 | コンポジターと EWMH 対応のウィンドウマネージャーが必要です。 |
+| その他の Wayland 環境 | wlr-layer-shell に対応していれば、パネル用の領域を除いたデスクトップで動作します。ウィンドウの位置や画面全体のカーソル位置は取得できないため、ふわが遊べるのは床の上だけです。非対応の場合はウィンドウモードで起動します。 |
 
-X11에서 Mesa 24.0.2 미만의 소프트웨어 Vulkan 드라이버(lavapipe)를 쓰면 투명 창이 보이지 않는 문제가 있어 자동으로 OpenGL로 전환합니다. 이 경우 Fedora에서는 `mesa-libEGL`과 `mesa-dri-drivers`가 필요합니다.
+X11 で Mesa 24.0.2 より前のソフトウェア Vulkan ドライバー（lavapipe）を使うと透明ウィンドウが表示されないため、自動的に OpenGL に切り替わります。この場合、Fedora では `mesa-libEGL` と `mesa-dri-drivers` が必要です。
 
-트레이 아이콘은 StatusNotifierItem(D-Bus)을 지원하는 패널이나 셸(예: Noctalia, Waybar)에 표시됩니다. 트레이가 없어도 프로그램은 계속 동작합니다.
+トレイアイコンは Noctalia や Waybar など、StatusNotifierItem（D-Bus）に対応したパネルやシェルに表示されます。トレイがなくてもアプリは動作します。
 
-창 안에서만 놀려면 명령 끝에 `-- --windowed`를, 튜토리얼을 다시 보려면 `-- --tutorial`을 붙이세요. 테스트는 `cargo test --release --locked`로 실행합니다.
+ウィンドウの中だけで遊ぶには `cargo run --release --locked` の末尾に `-- --windowed` を、チュートリアルをもう一度見るには `-- --tutorial` を付けます。テストは `cargo test --release --locked` で実行できます。
 
-### 웹 데모
+### Web デモ
 
-홈페이지는 Astro와 WebAssembly로 만듭니다. Node.js 24와 Rust를 설치한 뒤 저장소 루트에서 실행하세요.
+サイトは Astro と WebAssembly で構築しています。Node.js 24 と Rust をインストールし、リポジトリのルートで次のコマンドを実行します。
 
 ```sh
 rustup target add wasm32-unknown-unknown
@@ -82,33 +82,49 @@ npm --prefix web ci
 npm --prefix web run dev
 ```
 
-[로컬 사이트](http://localhost:4321/)에서 확인하세요. [번역 문구](web/words.json)를 바꾸면 네 언어의 페이지에 반영됩니다. `tools/web.sh`로 배포용 파일을 `dist/site/`에 만들 수 있습니다. 웹사이트는 Google 태그 관리자를 사용합니다.
+[ローカルサイト](http://localhost:4321/)で動作を確認できます。日本語・英語・中国語の表示文言は [web/words.json](web/words.json) で編集できます。アプリとサイトは韓国語の環境でも日本語で表示されます。従来の `/ko/` と `?lang=ko` も日本語で開けます。
 
-### 릴리스와 배포
+`tools/web.sh` を実行すると、配布用ファイルが `dist/site/` に生成されます。サイトでは Google タグ マネージャーを使用しています。
 
-- `v1.2.3` 형식의 태그를 푸시하면 [릴리스 워크플로](.github/workflows/release.yml)가 태그의 버전으로 macOS arm64, Windows x64, Linux x64 앱을 빌드해 GitHub Releases에 올립니다. GitHub에서 직접 정식 릴리스를 게시한 경우에는 누락된 압축 파일만 추가합니다.
-- 홈페이지는 GitHub에서 최신으로 지정한 릴리스의 압축 파일을 내려받습니다. [다운로드 주소](web/src/site.js)에 쓰는 파일명은 각 버전에서 동일하게 유지하세요.
-- [웹 배포 워크플로](.github/workflows/web.yml)는 `main`에 웹사이트나 데모 관련 변경이 올라오거나 릴리스가 완료되면 실행됩니다. 최신 정식 릴리스에 macOS와 Windows용 ZIP, Linux용 tar.gz가 모두 준비된 경우에만 최신 `main`을 Vercel에 배포합니다.
+### リリースとデプロイ
 
-처음 연결할 때는 Vercel 프로젝트의 루트 디렉터리를 저장소 최상위로 설정하고 `migu.mercen.net`을 연결하세요. GitHub의 `Release` 환경에 `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`를 시크릿으로 등록합니다. 중복 배포를 막기 위해 [Vercel 설정](vercel.json)에서 Git 자동 배포를 껐습니다.
+- `v1.2.3` 形式のタグをプッシュすると、[リリースワークフロー](.github/workflows/release.yml)がタグのバージョンで macOS arm64、Windows x64、Linux x64 向けにビルドし、GitHub Releases にアップロードします。GitHub 上で正式リリースを直接公開した場合は、不足しているアーカイブだけを追加します。
+- サイトのダウンロード先は GitHub で最新に指定されたリリースです。[ダウンロード URL](web/src/site.js) に使うファイル名はバージョンが変わっても同じにしてください。
+- [Web デプロイワークフロー](.github/workflows/web.yml)は、サイトやデモに関する変更が `main` に入ったときと、リリースが完了したときに実行されます。最新の正式リリースに macOS・Windows 用の ZIP と Linux 用の tar.gz がすべてそろっている場合に限り、最新の `main` を Vercel にデプロイします。
 
-## 밐빵이와 놀기
+初回設定では、Vercel プロジェクトのルートディレクトリをリポジトリのルートに設定し、`migu.mercen.net` を接続します。GitHub の `Release` 環境に `VERCEL_TOKEN`、`VERCEL_ORG_ID`、`VERCEL_PROJECT_ID` をシークレットとして登録します。重複デプロイを防ぐため、[Vercel の設定](vercel.json)で Git 連携による自動デプロイを無効にしています。
 
-| 하고 싶은 일 | 이렇게 해 보세요 |
+### GitHub Actions の更新
+
+両ワークフローで使うアクションの参照、コミット SHA、所有者とリポジトリの ID は、[GitHub 公式の仕様](https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles)に従って [actions.lock](.github/workflows/actions.lock) に記録します。再利用ワークフローの呼び出し自体は対象外です。`web.yml` 内のアクションは `web.yml` の依存関係として固定されます。
+
+初回は認証済みの GitHub CLI に [公式拡張機能](https://github.com/github/gh-actions-lock) を `gh extension install github/gh-actions-lock` で追加します。更新時は各アクションのリリースノートで互換性を確認し、ワークフローの `uses:` を新しい完全なバージョンタグに変更してから、リポジトリのルートで実行します。
+
+```sh
+gh actions-lock
+gh actions-lock --verify
+git diff -- .github/workflows
+```
+
+ロックファイルは手で編集せず、差分のタグと SHA を確認してワークフローと一緒にコミットします。`gh actions-lock --verify-local` ならオフラインで登録漏れを確認できます。参照先の検証にはオンラインで `--verify` を使ってください。
+
+## ふわと遊ぶ
+
+| 遊び方・操作 | 手順 |
 | --- | --- |
-| 그네 태우기 | 커서를 흔들어 부른 뒤 매달리면 좌우로 움직이세요. 클릭하면 손을 놓습니다. |
-| 창 위에 앉히기 | 발이 창 윗변보다 높을 때 놓으세요. 창을 옮기면 밐빵이도 따라갑니다. |
-| 달래기 | 머리 위를 짧게 오가며 쓰다듬어 주세요. |
-| 소리 끄기 · 종료하기 | 메뉴 막대나 트레이의 밐빵이 아이콘을 누르세요. |
+| ブランコ | カーソルを振って呼び、ふわがつかまったら左右に動かします。クリックすると手を離します。 |
+| ウィンドウに座らせる | ふわの足がウィンドウの上端より高い位置にあるときに離します。ウィンドウを動かすとふわも一緒に移動します。 |
+| 機嫌を直してもらう | 頭の上でカーソルを小さく左右に動かしてなでてあげましょう。 |
+| 消音・終了 | メニューバーやシステムトレイにあるふわのアイコンをクリックします。 |
 
-데스크톱 모드에서는 커서 위치와 창의 위치·겹침 순서를 읽습니다. 창 내용을 캡처하거나 창 제목을 저장하지 않습니다. 동작 판단과 소리 재생은 기기에서 이루어집니다.
+デスクトップモードでは、カーソルの位置とウィンドウの位置・重なり順を取得します。ウィンドウの内容を撮影したり、タイトルを保存したりすることはありません。動作の判定と音声の再生は端末内で行います。
 
-## 크레딧과 라이선스
+## クレジットとライセンス
 
-디자인 **요메네** · [X](https://x.com/vocaloid_x39) · [Instagram](https://www.instagram.com/yomene_39/)
+デザイン **Yomene** · [X](https://x.com/vocaloid_x39) · [Instagram](https://www.instagram.com/yomene_39/)
 
-모델링 **BlueCu** · [X](https://x.com/B1ue_save)
+モデリング **BlueCu** · [X](https://x.com/B1ue_save)
 
-Hatsune Miku © Crypton Future Media, INC. 2007 · [피아프로 캐릭터 라이선스](https://piapro.jp/license/pcl/summary)
+Hatsune Miku © Crypton Future Media, INC. 2007 · [ピアプロ・キャラクター・ライセンス](https://piapro.jp/license/pcl/summary)
 
-[MIT 라이선스](LICENSE)는 소스 코드에만 적용됩니다. [크레딧과 이용 안내](CREDITS.md)
+[MITライセンス](LICENSE)はソースコードにのみ適用されます。詳しくは[クレジットと利用案内](CREDITS.md)をご覧ください。

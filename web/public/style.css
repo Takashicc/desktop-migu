@@ -26,7 +26,6 @@ html:lang(zh) { --plain: "Wanted Sans", "PingFang SC", "Microsoft YaHei UI", "No
 .translating body { visibility: hidden; }
 * { box-sizing: border-box; margin: 0; }
 html { color: var(--ink); background: #fff; font: 500 16px/1.5 var(--plain); overflow-x: clip; }
-html:lang(ko) { word-break: keep-all; }
 /* One screen. It only grows when someone enlarges the text past it. */
 body { display: flex; flex-direction: column; min-height: 100svh; text-align: center; }
 h1, h2, .note, .picker b, .picker em, .download, .how, .artist, .tabs, .pause, .box text { font-family: var(--round); font-weight: 700; line-height: 1.25; }
@@ -144,7 +143,6 @@ dialog:has(.linux-steps:not([hidden])) { max-width: 760px; }
 .film { position: relative; aspect-ratio: 8 / 5; overflow: hidden; border: var(--line) solid var(--ink); border-radius: 12px; background: #9cc9e6; }
 .set { position: absolute; left: 0; top: 0; width: 800px; height: 500px; overflow: hidden; transform-origin: 0 0; color: #1d1d1f; font: 13px/1.25 -apple-system, BlinkMacSystemFont, "Wanted Sans", system-ui, sans-serif; word-break: normal; overflow-wrap: anywhere; user-select: none; -webkit-user-select: none; pointer-events: none; }
 .set.windows { color: #1b1b1b; font: 12px/1.33 "Segoe UI Variable Text", "Segoe UI", "Wanted Sans", system-ui, sans-serif; }
-.set.windows:lang(ko) { font-family: "Segoe UI Variable Text", "Segoe UI", "Malgun Gothic", "Wanted Sans", system-ui, sans-serif; }
 .set.windows:lang(ja) { font-family: "Segoe UI Variable Text", "Yu Gothic UI", "Wanted Sans", system-ui, sans-serif; }
 .set.windows:lang(zh) { font-family: "Segoe UI Variable Text", "Microsoft YaHei UI", "Wanted Sans", system-ui, sans-serif; }
 .set :is(p, h4, dl, dd, hr) { margin: 0; }

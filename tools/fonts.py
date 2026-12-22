@@ -8,7 +8,7 @@ Japanese and Simplified Chinese forms of every character:
     https://github.com/notofonts/noto-cjk
 
 Every stroke ends in a half circle of its own width and then gains a little
-weight, so all four languages share one hand. Requires fontTools, NumPy and
+weight, so all languages share one hand. Requires fontTools, NumPy and
 SciPy (pip install fonttools numpy scipy).
 """
 import json
@@ -28,7 +28,7 @@ from scipy import ndimage
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Source weight: how much every edge grows, in thousandths of an em.
 WEIGHTS = {"Medium": 5, "Bold": 11}
-LANGUAGES = {"KR": ("Korean", "English"), "JP": ("Japanese",), "SC": ("Chinese",)}
+LANGUAGES = {"KR": ("English",), "JP": ("Japanese",), "SC": ("Chinese",)}
 LOCALES = {"KR": None, "JP": "JAN ", "SC": "ZHS "}
 # Inner corners fill in with this radius, like ink on cloth.
 INK = 9
@@ -294,7 +294,7 @@ def site(folder, pool, fonts):
     plain = {ord(c) for c in string.printable if c.isprintable()}
     fonts.mkdir(parents=True, exist_ok=True)
     text = {}
-    for region, codes in {"KR": ("ko", "en"), "JP": ("ja",), "SC": ("zh",)}.items():
+    for region, codes in {"KR": ("en",), "JP": ("ja",), "SC": ("zh",)}.items():
         strings = json.dumps([words[code] for code in codes], ensure_ascii=False)
         text[region] = plain | {ord(c) for c in strings if c.isprintable()}
         make(folder, "Bold", region, text[region], fonts / f"MiguRound{region}-Bold.woff", pool)

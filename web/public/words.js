@@ -6,6 +6,7 @@ const WORDS = JSON.parse(document.getElementById("translations").textContent);
 const requested = new URLSearchParams(location.search).get("lang");
 const spoken = html.dataset.locale || [requested, ...(navigator.languages ?? [navigator.language])]
   .map((tag) => String(tag).toLowerCase().split(/[-_]/)[0])
+  .map((tag) => tag === "ko" ? "ja" : tag)
   .find((tag) => Object.hasOwn(WORDS, tag)) || "en";
 const say = WORDS[spoken];
 if (!html.dataset.locale && spoken !== html.lang) {
